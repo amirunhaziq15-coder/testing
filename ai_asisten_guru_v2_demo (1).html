@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Asisten Guru V2</title>
+<style>
+:root{--bg:#071426;--panel:#102541;--panel2:#142f52;--line:#24476d;--blue:#3989ff;--cyan:#25d0d0;--text:#edf5ff;--muted:#9eb4ce;--green:#22c997}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#15365b 0,#071426 42%);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:700;color:white;background:linear-gradient(100deg,#347ef4,#2764d8)}button:hover{filter:brightness(1.12)}.secondary{background:#1b3b60;border:1px solid #31577e}.success{background:linear-gradient(100deg,#0cae91,#087e9d)}.danger{background:#823e56}.muted{color:var(--muted)}.hidden{display:none!important}
+#login{min-height:100vh;display:grid;place-items:center;padding:22px}.login-card{width:min(420px,100%);padding:34px 30px;border:1px solid #31547b;border-radius:25px;background:linear-gradient(145deg,#18375d,#0d203a);box-shadow:0 25px 70px #0008;text-align:center}.logo{width:60px;height:60px;border-radius:18px;margin:0 auto 15px;background:linear-gradient(140deg,#65b5ff,#6d78ff);display:grid;place-items:center;font-size:29px}.login-card h1{font-size:25px;margin:8px 0}.tag{font-size:11px;color:#a9d7ff;letter-spacing:1px}.pin{margin:24px 0 14px;width:100%;padding:15px;border-radius:10px;border:1px solid #456b94;background:#091a30;color:white;text-align:center;letter-spacing:7px;font-size:18px}.login-card button{width:100%}
+header{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid #24405e;background:#08182bd9;position:sticky;top:0;z-index:4;backdrop-filter:blur(12px)}.brand{font-weight:800;display:flex;gap:11px;align-items:center}.brand-icon{background:#3989ff;padding:8px;border-radius:10px}.user{color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 70px)}aside{padding:25px 15px;border-right:1px solid #203b59;background:#09192c}.navlabel{font-size:10px;letter-spacing:1.5px;color:#718eac;padding:12px}.nav{width:100%;text-align:left;background:transparent;color:#b9cce0;margin:3px 0;border:1px solid transparent}.nav.active,.nav:hover{background:#16365a;border-color:#315b84;color:white}.nav span{margin-right:10px}main{padding:30px;max-width:1400px;width:100%;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:25px}.welcome h2{margin:0 0 6px;font-size:25px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.stat,.card{background:linear-gradient(145deg,#132e4d,#0e223b);border:1px solid #24476b;border-radius:15px;padding:19px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:8px}.stat .ico{float:right;font-size:22px}.content-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:17px;margin-top:18px}.card h3{margin:0 0 15px;font-size:17px}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.quick button{text-align:left;padding:17px;background:#17395f;border:1px solid #315d87}.quick b{display:block;margin-bottom:6px}.field{margin:12px 0}.field label{display:block;font-size:13px;color:#b7cce2;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #345779;background:#081b31;color:white;border-radius:9px;outline:none}.field textarea{min-height:90px;resize:vertical}.row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:650px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #294766}th{color:#9db7d1;font-size:11px;text-transform:uppercase}.pill{padding:5px 9px;border-radius:20px;background:#104f4a;color:#70f0c5;font-size:11px}.question{border:1px solid #2c5279;background:#0a1d33;border-radius:12px;padding:15px;margin:12px 0}.question h4{margin:0 0 10px}.option{display:block;color:#c9d9e9;margin:6px 0;font-size:14px}.notice{padding:12px;border-radius:10px;background:#123b4b;color:#a9f5e5;font-size:13px;margin:12px 0}.page{display:none}.page.active{display:block}.qrbox{width:150px;height:150px;background:white;color:#111;display:grid;place-items:center;border-radius:8px;font-size:12px;text-align:center;padding:12px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}.layout{grid-template-columns:1fr}aside{display:flex;overflow:auto;padding:9px;gap:5px;border-right:0;border-bottom:1px solid #203b59}.navlabel{display:none}.nav{white-space:nowrap;width:auto;padding:10px}.nav span{margin-right:5px}main{padding:20px}}
+@media(max-width:520px){header{padding:0 15px}.user{display:none}main{padding:15px}.welcome{align-items:flex-start;flex-direction:column}.grid{gap:9px}.stat{padding:14px}.stat strong{font-size:22px}.row,.quick{grid-template-columns:1fr}.login-card{padding:28px 22px}}
+</style>
+</head>
+<body>
+<section id="login">
+ <div class="login-card"><div class="logo">✦</div><div class="tag">BETA RELEASE · SISTEM TERPUSAT</div><h1>AI Asisten Guru V2</h1><p class="muted">Pembantu digital untuk penyediaan ujian dan pengurusan keputusan.</p>
+ <input id="pin" class="pin" type="password" maxlength="6" placeholder="PIN AKSES" inputmode="numeric">
+ <button onclick="login()">Masuk Dashboard</button><p id="loginmsg" class="muted" style="font-size:12px;margin-top:16px">Demo: gunakan PIN <b>123456</b></p>
+ </div>
+</section>
+<div id="app" class="hidden">
+<header><div class="brand"><span class="brand-icon">✦</span> AI Asisten Guru V2</div><div class="user">Pentadbir / Guru &nbsp; · &nbsp; <a href="#" onclick="logout()" style="color:#8fc5ff">Log keluar</a></div></header>
+<div class="layout">
+<aside><div class="navlabel">MENU UTAMA</div>
+<button class="nav active" data-page="dashboard"><span>⌂</span>Dashboard</button>
+<button class="nav" data-page="generator"><span>✧</span>Generator Soal Ujian AI</button>
+<button class="nav" data-page="link"><span>▦</span>Pautan & QR Ujian</button>
+<button class="nav" data-page="results"><span>▤</span>Rekap Nilai Automatik</button>
+<button class="nav" data-page="students"><span>♙</span>Senarai Pelajar</button>
+</aside>
+<main>
+<section class="page active" id="dashboard">
+ <div class="welcome"><div><h2>Dashboard Guru</h2><div class="muted">Selamat datang. Urus bahan ujian dan keputusan anda di sini.</div></div><button onclick="showPage('generator')">＋ Cipta ujian baharu</button></div>
+ <div class="grid">
+  <div class="stat"><span class="ico">📝</span><small>Ujian dijana</small><strong id="statTests">0</strong></div>
+  <div class="stat"><span class="ico">👥</span><small>Jumlah pelajar</small><strong id="statStudents">0</strong></div>
+  <div class="stat"><span class="ico">📊</span><small>Rekod keputusan</small><strong id="statResults">0</strong></div>
+  <div class="stat"><span class="ico">⭐</span><small>Purata markah</small><strong id="statAvg">—</strong></div>
+ </div>
+ <div class="content-grid"><div class="card"><h3>Aliran kerja pantas</h3><div class="quick">
+ <button onclick="showPage('generator')"><b>✧ Jana Soalan AI</b><small>Hasilkan set soalan mengikut subjek</small></button>
+ <button onclick="showPage('link')"><b>▦ Kongsi Ujian</b><small>Cipta pautan dan paparkan kod QR</small></button>
+ <button onclick="showPage('results')"><b>▤ Rekap Nilai</b><small>Semak markah pelajar</small></button>
+ <button onclick="showPage('students')"><b>♙ Data Pelajar</b><small>Tambah dan urus rekod pelajar</small></button></div></div>
+ <div class="card"><h3>Aktiviti terkini</h3><div id="activity" class="muted">Belum ada aktiviti. Mulakan dengan menjana ujian pertama.</div></div></div>
+</section>
+<section class="page" id="generator">
+ <div class="welcome"><div><h2>Generator Soal Ujian</h2><div class="muted">Bina draf soalan berdasarkan tetapan guru.</div></div></div>
+ <div class="card"><div class="row"><div class="field"><label>Mata pelajaran</label><select id="subject"><option>Biologi</option><option>Matematik</option><option>Matematik Tambahan</option><option>Kimia</option><option>Fizik</option><option>Sejarah</option><option>Bahasa Melayu</option><option>Bahasa Inggeris</option><option>Sains</option></select></div><div class="field"><label>Tingkatan</label><select id="form"><option>Tingkatan 4</option><option>Tingkatan 5</option><option>Tingkatan 1</option><option>Tingkatan 2</option><option>Tingkatan 3</option></select></div></div>
+ <div class="row"><div class="field"><label>Topik / Bab</label><input id="topic" placeholder="Contoh: Sistem Peredaran Darah"></div><div class="field"><label>Bilangan soalan</label><select id="count"><option>5</option><option>10</option><option>15</option><option>20</option></select></div></div>
+ <div class="row"><div class="field"><label>Jenis soalan</label><select id="kind"><option>Objektif (A-D)</option><option>Subjektif</option><option>Campuran</option></select></div><div class="field"><label>Aras kesukaran</label><select id="level"><option>Campuran</option><option>Mudah</option><option>Sederhana</option><option>Sukar</option></select></div></div>
+ <div class="field"><label>Nota tambahan (pilihan)</label><textarea id="notes" placeholder="Nyatakan fokus atau hasil pembelajaran..."></textarea></div>
+ <div class="actions"><button onclick="generate()">✧ Jana draf soalan</button><button class="secondary" onclick="clearGenerated()">Kosongkan</button></div>
+ <div class="notice">Nota: Ini prototaip demonstrasi. Penjanaan di bawah menggunakan templat setempat, bukan model AI/API sebenar.</div></div>
+ <div id="generated" class="card hidden" style="margin-top:17px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h3>Pratonton set soalan</h3><button class="success" onclick="saveTest()">Simpan set ujian</button></div><div id="questions"></div></div>
+</section>
+<section class="page" id="link"><div class="welcome"><div><h2>Pautan & QR Ujian</h2><div class="muted">Kongsi maklumat ujian kepada pelajar.</div></div></div>
+ <div class="card"><h3>Maklumat perkongsian</h3><div class="field"><label>Pilih ujian</label><select id="testSelect"><option value="">Pilih set ujian</option></select></div><div class="row"><div class="field"><label>Pautan ujian (demo)</label><input id="testUrl" readonly value="Pilih set ujian dahulu"></div><div class="field"><label>Kod akses pelajar</label><input id="accessCode" readonly value="—"></div></div><div class="actions"><button onclick="makeLink()">Jana pautan demo</button><button class="secondary" onclick="copyLink()">Salin pautan</button></div><div class="notice">Pautan ini ialah simulasi untuk prototaip. Untuk pautan awam dan QR yang benar-benar boleh diimbas, sambungkan aplikasi kepada hosting/backend.</div></div>
+</section>
+<section class="page" id="results"><div class="welcome"><div><h2>Rekap Nilai & Keputusan</h2><div class="muted">Rekod markah contoh / yang dimasukkan oleh guru.</div></div><button onclick="exportCSV()">↓ Eksport CSV</button></div>
+ <div class="card"><div class="row"><div class="field"><label>Nama pelajar</label><input id="rName" placeholder="Nama pelajar"></div><div class="field"><label>Kelas</label><input id="rClass" placeholder="Contoh: 4 Bestari"></div></div><div class="row"><div class="field"><label>Ujian</label><input id="rTest" placeholder="Nama ujian"></div><div class="field"><label>Markah (%)</label><input id="rMark" type="number" min="0" max="100" placeholder="0 - 100"></div></div><button onclick="addResult()">＋ Tambah keputusan</button></div>
+ <div class="card" style="margin-top:17px"><h3>Rekod keputusan pelajar</h3><div class="tablewrap"><table><thead><tr><th>Nama</th><th>Kelas</th><th>Ujian</th><th>Markah</th><th>Status</th></tr></thead><tbody id="resultRows"></tbody></table></div></div>
+</section>
+<section class="page" id="students"><div class="welcome"><div><h2>Senarai Pelajar</h2><div class="muted">Tambah data pelajar untuk rekod kelas.</div></div></div>
+ <div class="card"><div class="row"><div class="field"><label>Nama pelajar</label><input id="sName" placeholder="Nama penuh"></div><div class="field"><label>Kelas</label><input id="sClass" placeholder="Contoh: 4 Bestari"></div></div><div class="field"><label>ID / Kod pelajar</label><input id="sId" placeholder="Contoh: MRSM001"></div><button onclick="addStudent()">＋ Tambah pelajar</button></div>
+ <div class="card" style="margin-top:17px"><h3>Data pelajar</h3><div class="tablewrap"><table><thead><tr><th>ID</th><th>Nama</th><th>Kelas</th><th>Tindakan</th></tr></thead><tbody id="studentRows"></tbody></table></div></div>
+</section>
+</main></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let tests=JSON.parse(localStorage.getItem('aag_tests')||'[]'),students=JSON.parse(localStorage.getItem('aag_students')||'[]'),results=JSON.parse(localStorage.getItem('aag_results')||'[]'),draft=[];
+function persist(){localStorage.setItem('aag_tests',JSON.stringify(tests));localStorage.setItem('aag_students',JSON.stringify(students));localStorage.setItem('aag_results',JSON.stringify(results));render()}
+function login(){if($('pin').value==='123456'){$('login').classList.add('hidden');$('app').classList.remove('hidden');render()}else $('loginmsg').textContent='PIN tidak tepat. Cuba PIN demo 123456.'}
+function logout(){$('app').classList.add('hidden');$('login').classList.remove('hidden');$('pin').value=''}
+$('pin').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(p).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===p))}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function generate(){let sub=$('subject').value,topic=$('topic').value.trim()||'topik pilihan',form=$('form').value,n=+$('count').value,kind=$('kind').value;draft=[];for(let i=1;i<=n;i++){let q=kind==='Subjektif'?`Terangkan konsep utama berkaitan ${topic} dan berikan satu contoh yang sesuai.`:`Antara pernyataan berikut, yang manakah paling tepat berkaitan ${topic}?`;draft.push({q,opts:['A. Pernyataan yang menerangkan konsep dengan tepat','B. Pernyataan yang tidak berkaitan dengan topik','C. Pernyataan yang bercanggah dengan konsep','D. Tiada jawapan yang tepat'})} $('questions').innerHTML=`<p class="muted">${sub} · ${form} · ${topic} · ${$('level').value}</p>`+draft.map((q,i)=>`<div class="question"><h4>${i+1}. ${q.q}</h4>${kind==='Subjektif'?'<div class="muted">Jawapan: __________________________________</div>':q.opts.map(o=>`<label class="option">${o}</label>`).join('')}</div>`).join('');$('generated').classList.remove('hidden')}
+function clearGenerated(){$('generated').classList.add('hidden');draft=[]}
+function saveTest(){if(!draft.length)return;tests.push({id:'UJ'+Date.now().toString().slice(-6),name:$('subject').value+' - '+($('topic').value||'Ujian'),subject:$('subject').value,topic:$('topic').value||'Topik pilihan',count:draft.length,date:new Date().toLocaleDateString('ms-MY')});persist();alert('Set ujian disimpan dalam pelayar ini.')}
+function makeLink(){let t=tests.find(x=>x.id===$('testSelect').value);if(!t){alert('Sila pilih ujian.');return}$('testUrl').value=location.href.split('#')[0]+'#'+t.id;$('accessCode').value=t.id.slice(-4)}
+function copyLink(){let v=$('testUrl').value;if(v.startsWith('http'))navigator.clipboard?.writeText(v).then(()=>alert('Pautan disalin.')).catch(()=>alert(v));else alert('Jana pautan dahulu.')}
+function addStudent(){let name=$('sName').value.trim(),cl=$('sClass').value.trim(),id=$('sId').value.trim();if(!name||!cl||!id)return alert('Lengkapkan semua ruangan.');students.push({name,cl,id});$('sName').value=$('sClass').value=$('sId').value='';persist()}
+function addResult(){let name=$('rName').value.trim(),cl=$('rClass').value.trim(),test=$('rTest').value.trim(),mark=Number($('rMark').value);if(!name||!cl||!test||$('rMark').value===''||mark<0||mark>100)return alert('Sila lengkapkan maklumat. Markah mestilah 0 hingga 100.');results.push({name,cl,test,mark});$('rName').value=$('rClass').value=$('rTest').value=$('rMark').value='';persist()}
+function exportCSV(){let rows=[['Nama','Kelas','Ujian','Markah'],...results.map(r=>[r.name,r.cl,r.test,r.mark])];let csv=rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='rekap-keputusan.csv';a.click();URL.revokeObjectURL(a.href)}
+function render(){$('statTests').textContent=tests.length;$('statStudents').textContent=students.length;$('statResults').textContent=results.length;$('statAvg').textContent=results.length?Math.round(results.reduce((a,r)=>a+r.mark,0)/results.length)+'%':'—';$('studentRows').innerHTML=students.map((s,i)=>`<tr><td>${esc(s.id)}</td><td>${esc(s.name)}</td><td>${esc(s.cl)}</td><td><button class="danger" onclick="students.splice(${i},1);persist()">Padam</button></td></tr>`).join('')||'<tr><td colspan="4" class="muted">Belum ada data pelajar.</td></tr>';$('resultRows').innerHTML=results.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.cl)}</td><td>${esc(r.test)}</td><td><b>${r.mark}%</b></td><td><span class="pill">${r.mark>=40?'Lulus':'Perlu bimbingan'}</span></td></tr>`).join('')||'<tr><td colspan="5" class="muted">Belum ada keputusan.</td></tr>';$('testSelect').innerHTML='<option value="">Pilih set ujian</option>'+tests.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');$('activity').innerHTML=tests.length?`Ujian terakhir: <b>${esc(tests[tests.length-1].name)}</b><br><span class="muted">${tests[tests.length-1].date}</span>`:'Belum ada aktiviti. Mulakan dengan menjana ujian pertama.'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+</script></body></html>
